@@ -8,8 +8,7 @@ import { fileURLToPath } from "url";
 const app = express();
 
 const allowedOrigins = [
-  "http://localhost:5173",
-  "https://cksfinbot.vercel.app"
+  "http://localhost:5173"
 ];
 
 app.use(
@@ -65,7 +64,7 @@ app.use("/api/v1/s3", s3Router); // USE S3 ROUTER
 
 // Health check route
 app.get("/api/v1/healthcheck", (req, res) => {
-  res.status(200).json({ status: "OK", message: "Welcome to CKsFinBot API" });
+  res.status(200).json({ status: "OK", message: "Welcome to FinBot API" });
 });
 
 

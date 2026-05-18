@@ -1,8 +1,8 @@
-# 🤖 CKsFinBot - AI-Powered Financial Analysis Assistant
+# FinBot - AI-Powered Financial Analysis Assistant
 
 <div align="center">
 
-![CKsFinBot Logo](https://img.shields.io/badge/CKsFinBot-AI%20Financial%20Assistant-blue?style=for-the-badge&logo=robot)
+![FinBot Logo](https://img.shields.io/badge/FinBot-AI%20Financial%20Assistant-blue?style=for-the-badge&logo=robot)
 
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green?style=flat-square&logo=node.js)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-18+-blue?style=flat-square&logo=react)](https://reactjs.org/)
@@ -15,24 +15,24 @@
 
 </div>
 
-## 🌟 Overview
+## Overview
 
-CKsFinBot is a sophisticated AI-powered financial analysis platform that combines the power of Large Language Models (LLMs) with advanced document processing capabilities. Built with a modern microservices architecture, it provides intelligent financial insights, document
+FinBot is a sophisticated AI-powered financial analysis platform that combines the power of Large Language Models (LLMs) with advanced document processing capabilities. Built with a modern microservices architecture, it provides intelligent financial insights, document
  analysis, and conversational AI features tailored for finance professionals and enthusiasts.
 
-### ✨ Key Features
+### Key Features
 
-- 🧠 **Multi-Modal AI Chat** - Text and image support with Google Gemini integration
-- 📄 **Advanced Document Analysis** - PDF, Excel, and financial report processing
-- 📊 **Analytical Insights** - Financial ratio calculations and trend analysis
-- 🔍 **Multi-Document Search** - Cross-document comparison and analysis
-- 💬 **Conversational Interface** - Natural language financial Q&A
-- ☁️ **Large File Support** - S3 presigned URLs for files >10MB
-- 🎨 **Modern UI/UX** - Google AI Studio inspired interface
-- 🔐 **Secure Authentication** - JWT-based user management
-- 📱 **Responsive Design** - Works seamlessly across all devices
+- **Multi-Modal AI Chat** - Text and image support with Google Gemini integration
+- **Advanced Document Analysis** - PDF, Excel, and financial report processing
+- **Analytical Insights** - Financial ratio calculations and trend analysis
+- **Multi-Document Search** - Cross-document comparison and analysis
+- **Conversational Interface** - Natural language financial Q&A
+- **Large File Support** - S3 presigned URLs for files >10MB
+- **Modern UI/UX** - Google AI Studio inspired interface
+- **Secure Authentication** - JWT-based user management
+- **Responsive Design** - Works seamlessly across all devices
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 graph TB
@@ -45,7 +45,7 @@ graph TB
     C --> H[LangChain Framework]
 ```
 
-### 🔧 Tech Stack
+### Tech Stack
 
 #### Frontend
 - **React 19** - Modern UI framework
@@ -61,7 +61,6 @@ graph TB
 - **Mongoose** - ODM for MongoDB
 - **JWT** - Authentication
 - **Multer + AWS S3** - File uploads
-- **Serverless Framework** - Deployment
 
 #### AI Service (Python)
 - **FastAPI** - High-performance API framework
@@ -73,12 +72,10 @@ graph TB
 
 #### Cloud & Infrastructure
 - **AWS S3** - File storage
-- **AWS Lambda** - Serverless functions
 - **MongoDB Atlas** - Cloud database
 - **Pinecone** - Vector search
-- **Vercel** - Frontend deployment
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -92,8 +89,8 @@ graph TB
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/KrishChothani/CKsFinBot.git
-cd CKsFinBot
+git clone https://github.com/devanmodhavadiya189/Financial-Document-Chatbot-Multimodal-RAG-Based-Pipeline.git
+cd Financial-Document-Chatbot-Multimodal-RAG-Based-Pipeline
 ```
 
 ### 2. Environment Setup
@@ -108,7 +105,7 @@ VITE_API_URL=http://localhost:2590/api/v1
 #### Node Backend (.env)
 ```env
 PORT=2590
-MONGODB_URI=mongodb://localhost:27017/cksfinbot
+MONGODB_URI=mongodb://localhost:27017/finbot
 CORS_ORIGIN=http://localhost:5173
 
 # JWT Secrets
@@ -146,7 +143,7 @@ AWS_SECRET_ACCESS_KEY=your_aws_secret_key
 AWS_REGION=us-east-1
 
 # Database
-MONGODB_URI=mongodb://localhost:27017/cksfinbot
+MONGODB_URI=mongodb://localhost:27017/finbot
 ```
 
 ### 3. Installation & Setup
@@ -172,7 +169,7 @@ pip install -r requirements.txt
 ### 4. Database Setup
 
 1. Install MongoDB locally or use MongoDB Atlas
-2. Create a database named `cksfinbot`
+2. Create a database named `finbot`
 3. The application will automatically create required collections
 
 ### 5. Start the Services
@@ -199,34 +196,34 @@ npm run dev
 
 Open your browser and navigate to `http://localhost:5173`
 
-## 📖 Usage Guide
+## Usage Guide
 
-### 🎯 Feature Modes
+### Feature Modes
 
-CKsFinBot offers 5 distinct modes for different use cases:
+FinBot offers 5 distinct modes for different use cases:
 
-#### 1. 🤖 Smart Chat
+#### 1. Smart Chat
 - **Purpose**: Intelligent conversations with text and image support
 - **Use Cases**: General financial questions, image analysis, multi-modal queries
 - **Example**: "Analyze this chart and explain the trends"
 
-#### 2. 📄 Document Analysis
+#### 2. Document Analysis
 - **Purpose**: Deep analysis of financial documents and reports
 - **Use Cases**: PDF analysis, financial statement review, report summarization
 - **Example**: "Summarize the key insights from this quarterly report"
 
-#### 3. 📈 Financial Templete Generation
+#### 3. Financial Templete Generation
 - **Purpose**: Advanced financial calculations and trend analysis
 - **Use Cases**: Ratio calculations, performance metrics, trend analysis
 - **Example**: "Calculate the debt-to-equity ratio trends over the last 3 years"
 - 
-#### 4. 💬 General Conversation
+#### 4. General Conversation
 - **Purpose**: Casual finance discussions and educational Q&A
 - **Use Cases**: Learning financial concepts, basic questions, definitions
 - **Example**: "What's the difference between stocks and bonds?"
 
 
-### 📁 File Upload Features
+### File Upload Features
 
 #### Supported File Types
 - **PDF**: Financial reports, statements, research papers
@@ -244,7 +241,7 @@ CKsFinBot offers 5 distinct modes for different use cases:
 - Real-time processing status updates
 - Secure cloud storage with public access URLs
 
-### 💬 Chat Interface
+### Chat Interface
 
 #### Welcome Screen
 - Feature mode selection with visual cards
@@ -259,7 +256,7 @@ CKsFinBot offers 5 distinct modes for different use cases:
 - **Export/Share** functionality for conversations
 - **Responsive design** for mobile and desktop
 
-## 🔧 API Documentation
+## API Documentation
 
 ### Authentication Endpoints
 
@@ -304,45 +301,9 @@ POST /api/v1/process-document   # Process uploaded documents
 POST /api/v1/delete-documents   # Cleanup documents
 ```
 
-## 🚀 Deployment
 
-### Frontend Deployment (Vercel/Netlify)
 
-1. Build the frontend:
-```bash
-cd Frontend
-npm run build
-```
-
-2. Deploy to Vercel:
-```bash
-vercel --prod
-```
-
-### Backend Deployment (AWS Lambda)
-
-1. Configure AWS credentials
-2. Deploy Node.js backend:
-```bash
-cd Node-Backend
-serverless deploy
-```
-
-3. Deploy Python backend:
-```bash
-cd Python-Backend
-serverless deploy
-```
-
-### Environment Variables for Production
-
-Update your production environment variables with:
-- Production database URLs
-- Production API endpoints
-- Production AWS credentials
-- Production API keys
-
-## 🔒 Security Features
+## Security Features
 
 - **JWT Authentication** with access and refresh tokens
 - **CORS Protection** with configurable origins
@@ -351,7 +312,7 @@ Update your production environment variables with:
 - **Environment Variable Protection** for sensitive data
 - **AWS IAM Roles** for secure cloud resource access
 
-## 🧪 Testing
+## Testing
 
 ### Run Frontend Tests
 ```bash
@@ -371,14 +332,14 @@ cd Python-Backend
 pytest
 ```
 
-## 📊 Monitoring & Analytics
+## Monitoring & Analytics
 
 - **Error Tracking**: Comprehensive error handling and logging
 - **Performance Monitoring**: Response time tracking
 - **Usage Analytics**: User interaction metrics
 - **Document Processing Stats**: Upload and processing statistics
 
-## 🤝 Contributing
+## Contributing
 
 We welcome contributions! Please follow these steps:
 
@@ -396,28 +357,28 @@ We welcome contributions! Please follow these steps:
 - Update documentation for API changes
 - Follow conventional commit messages
 
-## 📝 License
+## License
 
 This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
 
-## 👥 Team
+## Team
 
-**Team CKsDev**
+**FinBot Team**
 - Full-stack development
 - AI/ML integration
 - Cloud architecture
 - UI/UX design
 
-## 🆘 Support
+## Support
 
 For support and questions:
 
-- 📧 Email: support@cksfinbot.com
-- 💬 Discord: [Join our community](https://discord.gg/cksfinbot)
-- 📖 Documentation: [docs.cksfinbot.com](https://docs.cksfinbot.com)
-- 🐛 Issues: [GitHub Issues](https://github.com/your-username/CKsFinBot/issues)
+- Email: support@finbot.com
+- Discord: [Join our community](https://discord.gg/finbot)
+- Documentation: [docs.finbot.com](https://docs.finbot.com)
+- Issues: [GitHub Issues](https://github.com/devanmodhavadiya189/Financial-Document-Chatbot-Multimodal-RAG-Based-Pipeline/issues)
 
-<!-- ## 🗺️ Roadmap
+<!-- ## Roadmap
 
 ### Version 2.0 (Coming Soon)
 - [ ] Real-time collaboration features
@@ -436,8 +397,8 @@ For support and questions:
 
 <div align="center">
 
-**Made with ❤️ by Team CKsDev**
+**Made by FinBot Team**
 
-[⭐ Star this repo](https://github.com/your-username/CKsFinBot) | [🐛 Report Bug](https://github.com/your-username/CKsFinBot/issues) | [💡 Request Feature](https://github.com/your-username/CKsFinBot/issues)
+[Star this repo](https://github.com/devanmodhavadiya189/Financial-Document-Chatbot-Multimodal-RAG-Based-Pipeline) | [Report Bug](https://github.com/devanmodhavadiya189/Financial-Document-Chatbot-Multimodal-RAG-Based-Pipeline/issues) | [Request Feature](https://github.com/devanmodhavadiya189/Financial-Document-Chatbot-Multimodal-RAG-Based-Pipeline/issues)
 
 </div>

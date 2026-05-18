@@ -1,4 +1,4 @@
-/** @format */
+
 
 import React, { useState, useEffect, useRef } from "react";
 import {
@@ -82,9 +82,8 @@ const LandingPage = () => {
 
           if (distance < connectionDistance) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(59, 130, 246, ${
-              1 - distance / connectionDistance
-            })`;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${1 - distance / connectionDistance
+              })`;
             ctx.lineWidth = 0.5;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -130,16 +129,15 @@ const LandingPage = () => {
         <nav className="container mx-auto px-4 sm:px-6 py-5">
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-3">
-              {/* --- LOGO CHANGE (HEADER) --- */}
               <div className="w-11 h-11 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/50 overflow-hidden">
                 <img
                   src="/logo.jpg"
-                  alt="CKsFinBot Logo"
+                  alt="FinBot Logo"
                   className="w-full h-full object-cover"
                 />
               </div>
               <span className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                CKsFinBot
+                FinBot
               </span>
             </div>
 
@@ -237,7 +235,6 @@ const LandingPage = () => {
                 className="group relative bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl hover:shadow-blue-500/60 transition-all duration-300 transform hover:scale-105 w-full sm:w-auto"
               >
                 <span className="flex items-center justify-center space-x-2">
-                  {/* <Upload className="w-5 h-5 group-hover:rotate-12 transition-transform" /> */}
                   <span>Get Started</span>
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>
@@ -405,7 +402,7 @@ const LandingPage = () => {
                 onClick={() => navigateTo("Product")}
                 className="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl hover:shadow-blue-500/60 transition-all duration-300 transform hover:scale-105"
               >
-                Try CKsFinBot Now
+                Try FinBot Now
               </button>
             </div>
           </div>
@@ -414,16 +411,15 @@ const LandingPage = () => {
         <footer className="container mx-auto px-4 sm:px-6 py-12 border-t border-gray-800 mt-20">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
             <div className="flex items-center space-x-3">
-              {/* --- LOGO CHANGE (FOOTER) --- */}
               <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg overflow-hidden">
                 <img
                   src="/logo.jpg"
-                  alt="CKsFinBot Logo"
+                  alt="FinBot Logo"
                   className="w-full h-full object-cover"
                 />
               </div>
               <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                CKsFinBot
+                FinBot
               </span>
             </div>
 
@@ -455,7 +451,7 @@ const LandingPage = () => {
             </div>
 
             <p className="text-sm text-gray-500">
-              © 2025 CKsFinBot. All rights reserved.
+              © 2026 FinBot. All rights reserved.
             </p>
           </div>
         </footer>

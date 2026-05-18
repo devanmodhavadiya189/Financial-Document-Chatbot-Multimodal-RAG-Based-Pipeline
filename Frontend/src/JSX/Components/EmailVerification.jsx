@@ -181,11 +181,11 @@ function EmailVerification() {
             {/* KEY CHANGE: Updated branding */}
             <img
               src={"/logo.png"}
-              alt="CKsFinBot Logo"
+              alt="FinBot Logo"
               className="w-16 h-16 mx-auto rounded-2xl shadow-lg"
             />
           </div>
-          <h1 className="text-2xl font-bold text-white mt-4 mb-2">CKsFinBot</h1>
+          <h1 className="text-2xl font-bold text-white mt-4 mb-2">FinBot</h1>
           <p className="text-slate-400 text-sm">Email Verification</p>
         </div>
 

@@ -1,5 +1,5 @@
 {
-  "name": "cksfinbot",
+  "name": "finbot",
   "version": "1.0.0",
   "description": "Side Project",
   "type": "module",
@@ -10,7 +10,7 @@
     "server": "nodemon --exec \"serverless offline start --stage dev\"",
     "deploy": "serverless deploy"
   },
-  "author": "Team CKsDev",
+  "author": "FinBot Team",
   "license": "ISC",
   "dependencies": {
     "@aws-sdk/client-s3": "^3.914.0",

@@ -2,8 +2,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Download, Share2, Bot, Menu, PanelLeftOpen } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-
-// API Client
 import {
   getAllConversations,
   getConversationById,
@@ -13,8 +11,6 @@ import {
   uploadDocuments,
   updateConversationFeature,
 } from "./services/apiClient";
-
-// Component Imports
 import Message from "./JSX/Components/Message";
 import ChatInput from "./JSX/Components/ChatInput";
 import FeatureSelector from "./JSX/Components/FeatureSelector";
@@ -23,20 +19,16 @@ import Sidebar from "./JSX/Components/Sidebar";
 import WelcomeScreen from "./JSX/Components/WelcomeScreen";
 
 function App() {
-  // State
   const [conversations, setConversations] = useState([]);
   const [currentConversationId, setCurrentConversationId] = useState(null);
   const [messages, setMessages] = useState([]);
-  const [currentConversationDocs, setCurrentConversationDocs] = useState([]); // State for documents
+  const [currentConversationDocs, setCurrentConversationDocs] = useState([]);
   const [input, setInput] = useState("");
   const [feature, setFeature] = useState("Smart_Chat");
   const [currentConversation, setCurrentConversation] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 768);
   const messagesEndRef = useRef(null);
-
-  // --- Data Fetching Effects ---
-
   useEffect(() => {
     const fetchInitialData = async () => {
       setIsLoading(true);
@@ -67,13 +59,11 @@ function App() {
       setMessages(data.messages || []);
       setCurrentConversationDocs(data.documents || []);
       setCurrentConversation(data.conversation);
-      
-      // Sync the feature state with the conversation's feature
+      setCurrentConversation(data.conversation);
       if (data.conversation && data.conversation.featureUsed) {
         setFeature(data.conversation.featureUsed);
+        setFeature(data.conversation.featureUsed);
       }
-      
-      // Debug log to track document status updates
       if (data.documents && data.documents.length > 0) {
         console.log("Document statuses:", data.documents.map(doc => ({
           fileName: doc.fileName,
@@ -93,8 +83,6 @@ function App() {
   useEffect(() => {
     fetchConversationDetails();
   }, [fetchConversationDetails]);
-
-  // Polling effect to check for document processing updates
   useEffect(() => {
     if (!currentConversationId || !currentConversationDocs.length) return;
 
@@ -105,14 +93,11 @@ function App() {
     if (!hasProcessingDocs) return;
 
     const pollInterval = setInterval(() => {
-      fetchConversationDetails(false); // Don't show loading spinner for polling
-    }, 5000); // Poll every 5 seconds to be less aggressive
+      fetchConversationDetails(false);
+    }, 5000);
 
     return () => clearInterval(pollInterval);
   }, [currentConversationId, currentConversationDocs, fetchConversationDetails]);
-
-  // --- UI Effects ---
-
   useEffect(() => {
     const handleResize = () => setIsSidebarOpen(window.innerWidth >= 768);
     window.addEventListener("resize", handleResize);
@@ -122,9 +107,6 @@ function App() {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isLoading]);
-
-  // --- Event Handlers ---
-
   const handleNewChat = async (switchToNew = true) => {
     try {
       const response = await createConversation("New Chat", feature);
@@ -158,7 +140,6 @@ function App() {
 
   const handleExampleClick = (exampleText) => {
     setInput(exampleText);
-    // Focus on the input after setting the text
     setTimeout(() => {
       const textarea = document.querySelector('textarea');
       if (textarea) {
@@ -174,13 +155,9 @@ function App() {
 
   const handleFeatureChange = async (newFeature) => {
     setFeature(newFeature);
-    
-    // If there's a current conversation, update its feature
     if (currentConversationId) {
       try {
         await updateConversationFeature(currentConversationId, newFeature);
-        
-        // Update the current conversation state
         if (currentConversation) {
           setCurrentConversation(prev => ({
             ...prev,
@@ -224,9 +201,7 @@ function App() {
 
     setIsLoading(true);
     try {
-      // Handle file uploads using the enhanced upload system
       if (files.length > 0) {
-        // Show uploading indicator
         const uploadMsgId = `upload-progress-${Date.now()}`;
         setMessages((prev) => [...prev, {
           role: "system",
@@ -237,12 +212,9 @@ function App() {
         try {
           await handleEnhancedFileUpload(files);
         } finally {
-          // Remove uploading indicator
           setMessages((prev) => prev.filter(msg => msg._id !== uploadMsgId));
         }
       }
-
-      // Handle text message
       if (text.trim() !== "") {
         const tempUserMessage = {
           role: "user",
@@ -250,19 +222,13 @@ function App() {
           _id: `temp-${Date.now()}`,
         };
         setMessages((prev) => [...prev, tempUserMessage]);
-        
-        // Check if this is the first user message (to update conversation title)
         const isFirstMessage = messages.filter(m => m.role === "user").length === 0;
-        
         await createChatMessage(currentConversationId, text);
         await fetchConversationDetails();
-        
-        // Always refresh the conversations list to ensure titles are up to date
         await refreshConversationsList();
       }
     } catch (error) {
       console.error("Send/Upload Error:", error);
-      // Add error message to chat
       setMessages((prev) => [...prev, {
         role: "system",
         content: "Error: Failed to send message or upload files. Please try again.",
@@ -272,42 +238,31 @@ function App() {
       setIsLoading(false);
     }
   };
-
-  // Enhanced file upload handler that automatically chooses the best upload method
   const handleEnhancedFileUpload = async (files) => {
-    const MAX_REGULAR_SIZE = 10 * 1024 * 1024; // 10MB
+    const MAX_REGULAR_SIZE = 10 * 1024 * 1024; 
     const largeFiles = files.filter(file => file.size > MAX_REGULAR_SIZE);
     const smallFiles = files.filter(file => file.size <= MAX_REGULAR_SIZE);
 
     const results = [];
     const isFirstInteraction = messages.length === 0;
-
-    // Handle small files with regular upload (faster for small files)
     if (smallFiles.length > 0) {
       try {
         const response = await uploadDocuments(currentConversationId, smallFiles);
         results.push(...response.data.data);
       } catch (error) {
         console.error("Regular upload failed, trying S3:", error);
-        // If regular upload fails, add to large files for S3 upload
         largeFiles.push(...smallFiles);
       }
     }
-
-    // Handle large files with S3 presigned URLs
     if (largeFiles.length > 0) {
       const s3Results = await handleS3Upload(largeFiles);
       results.push(...s3Results);
     }
-
-    // Update UI with uploaded files
     if (results.length > 0) {
       const newMessages = results.map((r) => r.message);
       const newDocs = results.map((r) => r.document);
       setMessages((prev) => [...prev, ...newMessages]);
       setCurrentConversationDocs((prev) => [...prev, ...newDocs]);
-      
-      // Refresh conversations list if this was the first interaction
       if (isFirstInteraction) {
         await refreshConversationsList();
       }
@@ -315,28 +270,21 @@ function App() {
 
     return results;
   };
-
-  // S3 upload handler for large files
   const handleS3Upload = async (files) => {
     const { generatePresignedUrl, uploadToS3, registerS3Documents } = await import("./services/apiClient");
     const results = [];
     
     for (const file of files) {
       try {
-        // Step 1: Generate presigned URL
         const urlResponse = await generatePresignedUrl(file.name, file.type);
         console.log(urlResponse);
 
         const { uploadUrl, fileUrl } = urlResponse.data.data;
-
-        // Step 2: Upload to S3
         const uploadResponse = await uploadToS3(uploadUrl, file);
         
         if (!uploadResponse.ok) {
           throw new Error(`S3 upload failed: ${uploadResponse.statusText}`);
         }
-
-        // Step 3: Register with backend
         const registerResponse = await registerS3Documents(currentConversationId, [{
           fileName: file.name,
           fileUrl: fileUrl,
@@ -347,7 +295,6 @@ function App() {
 
       } catch (error) {
         console.error(`Failed to upload ${file.name}:`, error);
-        // Add error message for this specific file
         setMessages((prev) => [...prev, {
           role: "system",
           content: `Failed to upload ${file.name}: ${error.message}`,
@@ -358,7 +305,6 @@ function App() {
 
     return results;
   };
-//   // Re-added: Share and Export Handlers
   const handleExport = () => {
     if (!currentConversationId) return;
     const dataStr =
@@ -378,7 +324,7 @@ function App() {
   const handleShare = () => {
     if (!currentConversationId) return;
     const conversationText = messages
-      .filter((m) => m.role === "user" || m.role === "assistant") // Only share user/assistant messages
+      .filter((m) => m.role === "user" || m.role === "assistant")
       .map((m) => `${m.role.toUpperCase()}: ${m.content}`)
       .join("\n\n");
     navigator.clipboard
@@ -431,7 +377,7 @@ function App() {
               <Menu className="w-6 h-6" />
             </button>
             <h1 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent hidden sm:block">
-              CKsFinBot
+              FinBot
             </h1>
           </div>
 
@@ -455,7 +401,6 @@ function App() {
         </header>
 
         <main className="flex-1 overflow-y-auto">
-          {/* Show WelcomeScreen when no messages, otherwise show chat */}
           {messages.length === 0 && !isLoading ? (
             <WelcomeScreen 
               feature={feature}

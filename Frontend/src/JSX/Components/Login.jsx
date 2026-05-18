@@ -1,4 +1,3 @@
-/** @format */
 
 import React, { useContext, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
@@ -24,8 +23,8 @@ const Login = () => {
       console.log("try  to login ", email, password);
        const res = await axios.post(
          `${BACKEND_URL}/api/v1/users/login`,
-         { email, password }, // send credentials in request body
-         { withCredentials: true } // correct key is withCredentials (not withcredential)
+         { email, password },
+         { withCredentials: true }
        );
        login(res.data);
        console.log("Login successful", res.data);
@@ -43,8 +42,7 @@ const Login = () => {
 
       <div className="relative z-20 flex flex-col items-center w-full">
         <div className="mb-8">
-          {/* KEY CHANGE: Updated logo alt text */}
-          <img src="/logo.png" alt="CKsFinBot Logo" className="h-20 w-auto" />
+          <img src="/logo.png" alt="FinBot Logo" className="h-20 w-auto" />
         </div>
 
         <div className="w-full max-w-md p-8 space-y-8 bg-black/30 backdrop-blur-lg rounded-2xl shadow-lg border border-blue-500/30 shadow-blue-500/10">
@@ -52,7 +50,6 @@ const Login = () => {
             <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
               Welcome Back
             </h2>
-            {/* KEY CHANGE: Updated tagline for CKsFinBot */}
             <p className="mt-2 text-sm text-slate-400">
               Sign in to access your financial AI assistant.
             </p>

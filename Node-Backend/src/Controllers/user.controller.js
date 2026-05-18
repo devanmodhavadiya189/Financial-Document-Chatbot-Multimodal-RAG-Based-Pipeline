@@ -1,4 +1,3 @@
-/** @format */
 
 import { AsyncHandler } from "../Utils/AsyncHandler.js";
 import { ApiError } from "../Utils/ApiError.js";
@@ -7,15 +6,15 @@ import { ApiResponse } from "../Utils/ApiResponse.js";
 import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
 import mongoose from "mongoose";
-// import { User } from '../Models/user.model.js';
+
 const LOGIN_USER_MAIL_TEMPLET = (link) => ({
-  subject: "Verify Your Email - Welcome to CKsFinBot!",
-  text: "Welcome to CKsFinBot! Please verify your email.",
+  subject: "Verify Your Email - Welcome to FinBot!",
+  text: "Welcome to FinBot! Please verify your email.",
   html: `
 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;">
   <div style="text-align: center;">
-    <img src="https://res.cloudinary.com/krishchothani/image/upload/v1748430624/3_ckgvod.png" alt="CKsFinBot" style="height: 60px; margin-bottom: 20px;" />
-    <h2 style="color: #333;">Welcome to <span style="color: #4CAF50;">CKsFinBot</span> 👋</h2>
+    <img src="https://res.cloudinary.com/krishchothani/image/upload/v1748430624/3_ckgvod.png" alt="FinBot" style="height: 60px; margin-bottom: 20px;" />
+    <h2 style="color: #333;">Welcome to <span style="color: #4CAF50;">FinBot</span></h2>
   </div>
   <p style="color: #555; font-size: 16px;">
     We're excited to have you on board. Before we get started, please verify your email address so we can ensure it's really you.
@@ -29,7 +28,7 @@ const LOGIN_USER_MAIL_TEMPLET = (link) => ({
 `,
 });
 const RESET_PASSWORD_MAIL_TEMPLATE = (link) => ({
-  subject: "CKsFinBot Password Reset Instructions",
+  subject: "FinBot Password Reset Instructions",
   text: `We received a password reset request. Use this link within 15 minutes:\n${link}\n\nIf you didn't request this, please ignore this email.`,
   html: `
   <!DOCTYPE html>
@@ -42,7 +41,7 @@ const RESET_PASSWORD_MAIL_TEMPLATE = (link) => ({
     <div style="max-width:600px;margin:auto;background:#fff;border-radius:8px;padding:30px;">
       <div style="text-align:center;margin-bottom:20px;">
         <img src="https://res.cloudinary.com/krishchothani/image/upload/v1748430624/3_ckgvod.png" 
-             alt="CKsFinBot" 
+             alt="FinBot" 
              width="120" 
              style="height:auto;">
       </div>
@@ -59,7 +58,7 @@ const RESET_PASSWORD_MAIL_TEMPLATE = (link) => ({
         This link expires in 15 minutes. If you didn't request this, no action is needed.
       </p>
       <div style="color:#666;font-size:12px;text-align:center;margin-top:30px;">
-        <p>CKsFinBot Team</p>
+        <p>FinBot Team</p>
       </div>
     </div>
   </body>
@@ -120,7 +119,7 @@ const registerUser = AsyncHandler(async (req, res) => {
   const token = jwt.sign({ email }, process.env.JWT_SECRET, {
     expiresIn: "30m",
   });
-  const verifyLink = `https://cksfinbot.vercel.app/verify-email?token=${token}`;
+  const verifyLink = `http://localhost:5173/verify-email?token=${token}`;
   const loginEmailTemplate = LOGIN_USER_MAIL_TEMPLET(verifyLink);
   const send_email = await sendMail(email, loginEmailTemplate);
 
@@ -277,24 +276,6 @@ const refreshAccessToken = AsyncHandler(async (req, res) => {
   }
 });
 
-// const changeCurrentPassword = AsyncHandler(async (req, res) => {
-//   const { oldPassword, newPassword } = req.body;
-
-//   const user = await User.findById(req.user?._id);
-
-//   const isPasswordCorrect = await user.isPasswordCorrect(oldPassword);
-
-//   if (!isPasswordCorrect) {
-//     throw new ApiError(400, "Invalid Old Password");
-//   }
-
-//   user.password = newPassword;
-//   await user.save({ validateBeforeSave: false });
-
-//   return res
-//     .status(200)
-//     .json(new ApiResponse(200, {}, "Password changed successfully"));
-// });
 
 const sendResetPasswordEmail = AsyncHandler(async (req, res) => {
   const { email } = req.body;
@@ -311,7 +292,7 @@ const sendResetPasswordEmail = AsyncHandler(async (req, res) => {
   const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
     expiresIn: "15m",
   });
-  const resetLink = `https://cksfinbot.vercel.app/reset-password?token=${token}`;
+  const resetLink = `http://localhost:5173/reset-password?token=${token}`;
   const resetEmailTemplate = RESET_PASSWORD_MAIL_TEMPLATE(resetLink);
   // Use your sendMail utility here
   const send_email = await sendMail(email, resetEmailTemplate);
@@ -392,7 +373,7 @@ const resendEmailVerification = AsyncHandler(async (req, res) => {
   const token = jwt.sign({ email }, process.env.JWT_SECRET, {
     expiresIn: "30m",
   });
-  const verifyLink = `https://cksfinbot.vercel.app/verify-email?token=${token}`;
+  const verifyLink = `http://localhost:5173/verify-email?token=${token}`;
   const loginEmailTemplate = LOGIN_USER_MAIL_TEMPLET(verifyLink);
   const send_email = await sendMail(email, loginEmailTemplate);
   // const send_email = await sendMail(email);
@@ -416,7 +397,7 @@ const sendMail = async (emailId, htmlContent) => {
   console.log("emailId", emailId, htmlContent);
   try {
     const token = jwt.sign({ emailId }, process.env.JWT_SECRET);
-    const verifyLink = `https://cksfinbot.vercel.app/verify-email?token=${token}`;
+    const verifyLink = `http://localhost:5173/verify-email?token=${token}`;
     const auth = nodemailer.createTransport({
       host: "smtp.gmail.com",
       port: 465,
@@ -427,7 +408,7 @@ const sendMail = async (emailId, htmlContent) => {
       },
     });
     const receiver = {
-      from: '"CKsFinBot" <krishchothani259@gmail.com>',
+      from: '"FinBot" <krishchothani259@gmail.com>',
       to: emailId,
       ...htmlContent,
     };
